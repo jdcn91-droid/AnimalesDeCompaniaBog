@@ -19,6 +19,17 @@
   <p class="masthead__meta">Edición especial · Contenido provisional (demo)</p>
 </header>
 
+<nav class="topnav" aria-label="Secciones del universo">
+  <a href="#contenido">Inicio</a>
+  <a href="#reportaje">Reportaje</a>
+  <a href="#audio">Audio</a>
+  <a href="#video">Video</a>
+  <a href="#infografia">Infografía</a>
+  <a href="#retratos">Retratos</a>
+  <a href="#interactivo">Interactivo</a>
+  <a href="#glosario">Glosario</a>
+</nav>
+
 <main id="contenido">
 
   <!-- ============ HERO ============ -->
@@ -197,9 +208,24 @@
       </div>
     </div>
     <ul class="episodes">
-      <li><button class="episode" data-ep="1" data-title="Episodio 1 — El día que llegó Tomás"><span>Episodio 1</span><em>El día que llegó Tomás</em><span>2 min 28 s</span></button></li>
-      <li><button class="episode" data-ep="2" data-title="Episodio 2 — El volante de la esquina"><span>Episodio 2</span><em>El volante de la esquina</em><span>3 min 01 s</span></button></li>
-      <li><button class="episode" data-ep="3" data-title="Episodio 3 — Nueve años esperando"><span>Episodio 3</span><em>Nueve años esperando</em><span>2 min 31 s</span></button></li>
+      <li><button class="episode" data-ep="1" data-title="Episodio 1 — El día que llegó Tomás">
+        <span class="episode__num">01</span>
+        <span class="episode__body"><strong>El día que llegó Tomás</strong>
+          <em>Un gato atigrado que nadie quería y la oficina de Chapinero que terminó siendo suya.</em></span>
+        <span class="episode__dur">2 min 28 s</span>
+      </button></li>
+      <li><button class="episode" data-ep="2" data-title="Episodio 2 — El volante de la esquina">
+        <span class="episode__num">02</span>
+        <span class="episode__body"><strong>El volante de la esquina</strong>
+          <em>Quién imprime, pega y repone los volantes de adopción en los postes del barrio.</em></span>
+        <span class="episode__dur">3 min 01 s</span>
+      </button></li>
+      <li><button class="episode" data-ep="3" data-title="Episodio 3 — Nueve años esperando">
+        <span class="episode__num">03</span>
+        <span class="episode__body"><strong>Nueve años esperando</strong>
+          <em>Tobi cumplió diez años en el albergue: la vida de un perro viejo que aún espera.</em></span>
+        <span class="episode__dur">2 min 31 s</span>
+      </button></li>
     </ul>
   </section>
 
@@ -226,6 +252,13 @@
       <h2 id="t-info">Las cifras con huella</h2>
       <p class="section__byline">Datos provisionales · cada huella cuenta 10 adopciones</p>
     </header>
+
+    <ul class="keynums">
+      <li><strong>340</strong><span>animales esperando hoy (dato demo)</span></li>
+      <li><strong>1 240</strong><span>adopciones en el último año</span></li>
+      <li><strong>8 meses</strong><span>espera promedio de un adulto</span></li>
+      <li><strong>57</strong><span>hogares de paso activos</span></li>
+    </ul>
 
     <div class="info-grid">
       <div class="info-card">
@@ -261,7 +294,34 @@
           <li><span>Mestizo adulto</span><span class="wait-compare__bar wait-compare__bar--long">8+ meses</span></li>
         </ul>
       </div>
+
+      <div class="info-card info-card--months">
+        <h3>El albergue, mes a mes</h3>
+        <p>Elige un mes y mira cuántos llegaron, cuántos salieron y cuántos siguen (dato demo).</p>
+        <div class="months" id="month-picker" role="group" aria-label="Elegir mes"></div>
+        <dl class="month-stats" id="month-stats" aria-live="polite"></dl>
+      </div>
     </div>
+
+    <details class="fuentes">
+      <summary>Fuentes y metodología</summary>
+      <p>Los datos de esta versión son de demostración (demo) y no corresponden a un informe real.
+        Cuando lleguen las cifras definitivas, se citarán aquí con año, fuente y método —
+        por ejemplo: reportes del Instituto de Protección y Bienestar Animal (IBA) y los
+        registros de las fundaciones aliadas del universo.</p>
+    </details>
+  </section>
+
+  <!-- ============ 🖼️ RETRATOS ============ -->
+  <section class="section section--retratos" id="retratos" aria-labelledby="t-retratos">
+    <header class="section__head">
+      <p class="section__format">🖼️ Galería</p>
+      <h2 id="t-retratos">Retratos de la espera</h2>
+      <p class="section__byline">Archivo visual provisional · las fotos definitivas llegan con la visita a la fundación</p>
+    </header>
+    <ul class="portrait-grid" id="portrait-grid"></ul>
+    <p class="portrait-note"><strong>Nota de archivo:</strong> las ilustraciones son provisionales;
+      ninguna identifica a un animal real del albergue.</p>
   </section>
 
   <!-- ============ 🕹️ INTERACTIVO ============ -->
@@ -326,10 +386,20 @@
       <h3>El tablero de las historias</h3>
       <p>Cuenta cómo llegó tu animal de compañía. Tu volante queda pegado en este tablero
         (se guarda en tu navegador mientras preparamos la versión compartida).</p>
+      <p class="board__rules">Cuida el tablero: no publiques datos personales de otras personas
+        ni contenido que falte al respeto.</p>
       <form id="story-form" class="story-form">
         <label>Nombre de tu mascota <input name="pet" required maxlength="30" placeholder="Kira"></label>
         <label>Tu nombre <input name="author" required maxlength="30" placeholder="Camila"></label>
         <label>Localidad <input name="localidad" required maxlength="30" placeholder="Suba"></label>
+        <label>Tema
+          <select name="tema">
+            <option value="adopcion">🐾 Mi adopción</option>
+            <option value="rescate">🧡 Rescate</option>
+            <option value="consejo">💡 Consejo</option>
+            <option value="primera">🌱 Primera vez</option>
+          </select>
+        </label>
         <label>Tu historia <textarea name="story" required maxlength="280" rows="3" placeholder="Llegó en una caja de cartón y ahora manda en la casa…"></textarea></label>
         <button type="submit">Pegar mi volante</button>
       </form>

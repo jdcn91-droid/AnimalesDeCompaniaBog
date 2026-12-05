@@ -134,6 +134,84 @@ document.querySelectorAll('.episode').forEach((btn) => {
 });
 document.querySelector('.episode[data-ep="1"]')?.setAttribute('aria-current', 'true');
 
+/* ---- mes a mes del albergue (dummy) ---- */
+const MONTHS = [
+  { m: 'Ene', llegaron: 34, adoptados: 22, esperan: 298 },
+  { m: 'Feb', llegaron: 41, adoptados: 26, esperan: 313 },
+  { m: 'Mar', llegaron: 38, adoptados: 30, esperan: 321 },
+  { m: 'Abr', llegaron: 29, adoptados: 31, esperan: 319 },
+  { m: 'May', llegaron: 45, adoptados: 28, esperan: 336 },
+  { m: 'Jun', llegaron: 37, adoptados: 33, esperan: 340 },
+];
+
+const monthPicker = document.getElementById('month-picker');
+const monthStats = document.getElementById('month-stats');
+
+function renderMonth(idx) {
+  const d = MONTHS[idx];
+  monthStats.innerHTML = `
+    <div><dt>Llegaron</dt><dd>${d.llegaron}</dd></div>
+    <div><dt>Se fueron adoptados</dt><dd>${d.adoptados}</dd></div>
+    <div><dt>Siguen esperando</dt><dd>${d.esperan}</dd></div>`;
+  monthPicker.querySelectorAll('button').forEach((b, i) =>
+    b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+}
+
+if (monthPicker) {
+  MONTHS.forEach((d, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = d.m;
+    btn.addEventListener('click', () => renderMonth(i));
+    monthPicker.appendChild(btn);
+  });
+  renderMonth(MONTHS.length - 1);
+}
+
+/* ---- retratos (dummy SVG portraits) ---- */
+const PORTRAITS = [
+  { name: 'Kira', cap: 'Llegó en marzo. Ya conoce su nombre y tres trucos.', kind: 'dog', bg: '#F2B90C' },
+  { name: 'Tobi', cap: 'Diez años. El más antiguo del albergue y el más tranquilo.', kind: 'dog', bg: '#A6492E', light: true },
+  { name: 'Luna', cap: 'Cuatro meses de ronroneo y cables mordidos.', kind: 'cat', bg: '#3F5E4E', light: true },
+  { name: 'Nube', cap: 'La perrita que ladra a los buses de TransMilenio.', kind: 'dog', bg: '#8B8680', light: true },
+  { name: 'Pelusa', cap: 'Siete años de dignidad. Acepta caricias con reserva.', kind: 'cat', bg: '#1C1B1A', light: true },
+  { name: 'Simba', cap: 'Un año de energía. Necesita parque, no apartamento.', kind: 'dog', bg: '#EFEBE1' },
+];
+
+const DOG_SVG = (ink) => `
+  <ellipse cx="110" cy="150" rx="42" ry="34" fill="${ink}"/>
+  <circle cx="150" cy="105" r="26" fill="${ink}"/>
+  <path d="M140 84 l-12 -28 24 14 z" fill="${ink}"/>
+  <path d="M163 82 l14 -26 10 30 z" fill="${ink}"/>
+  <path d="M78 132 q-40 -18 -34 -42" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>`;
+
+const CAT_SVG = (ink) => `
+  <ellipse cx="110" cy="155" rx="40" ry="28" fill="${ink}"/>
+  <circle cx="150" cy="110" r="24" fill="${ink}"/>
+  <path d="M136 94 l-8 -24 20 12 z" fill="${ink}"/>
+  <path d="M164 94 l8 -24 8 24 z" fill="${ink}"/>
+  <path d="M75 155 q-45 5 -42 -35" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>`;
+
+const portraitGrid = document.getElementById('portrait-grid');
+if (portraitGrid) {
+  portraitGrid.innerHTML = PORTRAITS.map((p) => {
+    const ink = p.light ? '#F7F4ED' : '#1C1B1A';
+    const art = p.kind === 'cat' ? CAT_SVG(ink) : DOG_SVG(ink);
+    return `
+    <li>
+      <figure class="portrait">
+        <svg viewBox="0 0 220 200" role="img" aria-label="Retrato provisional de ${p.name}">
+          <rect width="220" height="200" fill="${p.bg}"/>${art}
+        </svg>
+        <figcaption>
+          <span class="portrait__name">${p.name}</span>
+          <span class="portrait__cap">${p.cap}</span>
+        </figcaption>
+      </figure>
+    </li>`;
+  }).join('');
+}
+
 /* ---- glosario ---- */
 const GLOSSARY = [
   ['Mestizo', 'Animal mezcla de razas o sin raza definida. En Bogotá son la mayoría de los que esperan hogar.'],
@@ -173,9 +251,16 @@ const LS_KEY = 'spch-historias';
 const wall = document.getElementById('story-wall');
 const form = document.getElementById('story-form');
 
+const TEMA_LABELS = {
+  adopcion: '🐾 Mi adopción',
+  rescate: '🧡 Rescate',
+  consejo: '💡 Consejo',
+  primera: '🌱 Primera vez',
+};
+
 const SEED_STORIES = [
-  { pet: 'Tango', author: 'Andrés', localidad: 'Teusaquillo', text: 'Lo adoptamos “un mes de prueba”. El mes terminó hace dos años.' },
-  { pet: 'Sushi', author: 'Valeria', localidad: 'Fontibón', text: 'Nadie la quería porque le faltaba un ojo. A nosotros nos sobran razones para quererla.' },
+  { pet: 'Tango', author: 'Andrés', localidad: 'Teusaquillo', tema: 'adopcion', text: 'Lo adoptamos “un mes de prueba”. El mes terminó hace dos años.' },
+  { pet: 'Sushi', author: 'Valeria', localidad: 'Fontibón', tema: 'primera', text: 'Nadie la quería porque le faltaba un ojo. A nosotros nos sobran razones para quererla.' },
 ];
 
 function loadStories() {
@@ -200,6 +285,7 @@ function renderStories() {
       <p class="story-note__pet">${escapeHtml(s.pet)}</p>
       <p class="story-note__text">${escapeHtml(s.text)}</p>
       <p class="story-note__meta">${escapeHtml(s.author)} · ${escapeHtml(s.localidad)}</p>
+      <span class="story-note__tema">${TEMA_LABELS[s.tema] || TEMA_LABELS.adopcion}</span>
     </li>`
     )
     .join('');
@@ -214,6 +300,7 @@ if (form) {
       pet: data.get('pet').trim(),
       author: data.get('author').trim(),
       localidad: data.get('localidad').trim(),
+      tema: data.get('tema'),
       text: data.get('story').trim(),
     });
     localStorage.setItem(LS_KEY, JSON.stringify(stories));
