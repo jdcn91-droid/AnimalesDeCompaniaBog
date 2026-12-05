@@ -15,9 +15,9 @@ const PAW_SVG = (color) => `
 const pawGrid = document.getElementById('paw-grid');
 if (pawGrid) {
   const species = [
-    { n: 62, color: '#F2B90C' }, // perros
-    { n: 41, color: '#A6492E' }, // gatos
-    { n: 21, color: '#3F5E4E' }, // otros
+    { n: 62, color: '#E8FF47' }, // perros
+    { n: 41, color: '#6DFF3F' }, // gatos
+    { n: 21, color: '#4F7A52' }, // otros
   ];
   pawGrid.innerHTML = species
     .map((s) => Array.from({ length: s.n }, () => PAW_SVG(s.color)).join(''))
@@ -170,12 +170,12 @@ if (monthPicker) {
 
 /* ---- retratos (dummy SVG portraits) ---- */
 const PORTRAITS = [
-  { name: 'Kira', cap: 'Llegó en marzo. Ya conoce su nombre y tres trucos.', kind: 'dog', bg: '#F2B90C' },
-  { name: 'Tobi', cap: 'Diez años. El más antiguo del albergue y el más tranquilo.', kind: 'dog', bg: '#A6492E', light: true },
-  { name: 'Luna', cap: 'Cuatro meses de ronroneo y cables mordidos.', kind: 'cat', bg: '#3F5E4E', light: true },
-  { name: 'Nube', cap: 'La perrita que ladra a los buses de TransMilenio.', kind: 'dog', bg: '#8B8680', light: true },
-  { name: 'Pelusa', cap: 'Siete años de dignidad. Acepta caricias con reserva.', kind: 'cat', bg: '#1C1B1A', light: true },
-  { name: 'Simba', cap: 'Un año de energía. Necesita parque, no apartamento.', kind: 'dog', bg: '#EFEBE1' },
+  { name: 'Kira', cap: 'Llegó en marzo. Ya conoce su nombre y tres trucos.', kind: 'dog', bg: '#E8FF47' },
+  { name: 'Tobi', cap: 'Diez años. El más antiguo del albergue y el más tranquilo.', kind: 'dog', bg: '#1F4D16', light: true },
+  { name: 'Luna', cap: 'Cuatro meses de ronroneo y cables mordidos.', kind: 'cat', bg: '#6DFF3F' },
+  { name: 'Nube', cap: 'La perrita que ladra a los buses de TransMilenio.', kind: 'dog', bg: '#2E4426', light: true },
+  { name: 'Pelusa', cap: 'Siete años de dignidad. Acepta caricias con reserva.', kind: 'cat', bg: '#0D120C', light: true },
+  { name: 'Simba', cap: 'Un año de energía. Necesita parque, no apartamento.', kind: 'dog', bg: '#B6FF8F' },
 ];
 
 const DOG_SVG = (ink) => `
