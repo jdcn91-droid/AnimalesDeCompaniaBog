@@ -23,59 +23,79 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="titulo-principal">
-    <h1 id="titulo-principal" class="hero__title">
-      <span class="hero__line">Sin pedigrí,</span>
-      <span class="hero__line">pero con hogar<span class="hero__dot">.</span></span>
-    </h1>
-    <p class="hero__dek">En Bogotá, miles de perros y gatos mestizos esperan una familia.
-      Este universo reúne cinco formas de contar su historia — y un espacio para que cuentes la tuya.</p>
-    <p class="hero__note">Un reportaje, una entrevista en audio, una visita en video, las cifras con huella
-      y un explorador donde tú también publicas.</p>
+    <div class="hero__text">
+      <h1 id="titulo-principal" class="hero__title">
+        <span class="hero__line">Sin pedigrí,</span>
+        <span class="hero__line">pero con hogar<span class="hero__dot">.</span></span>
+      </h1>
+      <p class="hero__dek">En Bogotá, miles de perros y gatos mestizos esperan una familia.
+        Un adulto sin raza espera en promedio <strong>tres veces más</strong> que un cachorro de pedigrí <em>(dato demo)</em>.</p>
+      <p class="hero__note">Este universo lo cuenta en cinco piezas — un reportaje, una entrevista,
+        una visita en video, las cifras con huella y un tablero donde tú también publicas.</p>
+    </div>
+
+    <aside class="ad-card" aria-label="Volante de adopción">
+      <span class="ad-card__tape" aria-hidden="true"></span>
+      <p class="ad-card__top">SE BUSCA FAMILIA</p>
+      <p class="ad-card__name">Kira</p>
+      <p class="ad-card__desc">Mestiza · 3 años · Suba<br>
+        Le gustan el parque, la lluvia y dormirse a medio abrazo.</p>
+      <p class="ad-card__reward">Recompensa: amor incondicional.</p>
+      <p class="ad-card__footer">Lleva 8 meses esperando</p>
+    </aside>
   </section>
 
-  <!-- ============ MAPA DE FORMATOS (los cinco volantes) ============ -->
-  <nav class="flyers" aria-label="Formatos del universo">
-    <a class="flyer flyer--texto" href="#reportaje">
+  <!-- ============ MAPA DE FORMATOS ============ -->
+  <nav class="flyers" aria-label="Elige tu formato">
+    <p class="flyers__lead">Cinco formas de contar la misma espera.</p>
+    <a class="flyer" href="#reportaje">
       <span class="flyer__tape" aria-hidden="true"></span>
-      <span class="flyer__kicker">Reportaje</span>
+      <span class="flyer__kicker">📝 Texto</span>
       <span class="flyer__title">Los mestizos también esperan</span>
       <span class="flyer__desc">Crónica de una fundación al sur de la ciudad.</span>
-      <span class="flyer__cta">Leer el texto</span>
+      <span class="flyer__cta">Léelo</span>
     </a>
-    <a class="flyer flyer--audio" href="#audio">
+    <a class="flyer" href="#audio">
       <span class="flyer__tape" aria-hidden="true"></span>
-      <span class="flyer__kicker">Audio · 5 min</span>
+      <span class="flyer__kicker">🎧 Audio · 5 min</span>
       <span class="flyer__title">Historias que ladran</span>
-      <span class="flyer__desc">Una entrevista sobre el día que llegó Tomás.</span>
-      <span class="flyer__cta">Escuchar</span>
+      <span class="flyer__desc">Tres episodios sobre el día que llegaron a casa.</span>
+      <span class="flyer__cta">Escúchalo</span>
     </a>
-    <a class="flyer flyer--video" href="#video">
+    <a class="flyer" href="#video">
       <span class="flyer__tape" aria-hidden="true"></span>
-      <span class="flyer__kicker">Video · 5 min</span>
+      <span class="flyer__kicker">🎬 Video · 5 min</span>
       <span class="flyer__title">Una mañana en la fundación</span>
       <span class="flyer__desc">La rutina de quienes esperan un hogar.</span>
-      <span class="flyer__cta">Ver el video</span>
+      <span class="flyer__cta">Dale play</span>
     </a>
-    <a class="flyer flyer--info" href="#infografia">
+    <a class="flyer" href="#infografia">
       <span class="flyer__tape" aria-hidden="true"></span>
-      <span class="flyer__kicker">Infografía</span>
+      <span class="flyer__kicker">📊 Infografía</span>
       <span class="flyer__title">Las cifras con huella</span>
-      <span class="flyer__desc">Las adopciones, contadas en patas, no en porcentajes.</span>
-      <span class="flyer__cta">Explorar las cifras</span>
+      <span class="flyer__desc">Las adopciones contadas en patas, no en porcentajes.</span>
+      <span class="flyer__cta">Míralas</span>
     </a>
     <a class="flyer flyer--inter" href="#interactivo">
       <span class="flyer__tape" aria-hidden="true"></span>
-      <span class="flyer__kicker">Interactivo</span>
-      <span class="flyer__title">Explora y cuenta tu historia</span>
-      <span class="flyer__desc">Filtra los datos y deja tu volante en el tablero.</span>
-      <span class="flyer__cta">Participar</span>
+      <span class="flyer__kicker">🕹️ Interactivo</span>
+      <span class="flyer__title">¿Quién te está esperando?</span>
+      <span class="flyer__desc">Explora los datos y deja tu volante en el tablero.</span>
+      <span class="flyer__cta">Participa</span>
+    </a>
+    <a class="flyer" href="#glosario">
+      <span class="flyer__tape" aria-hidden="true"></span>
+      <span class="flyer__kicker">📚 Glosario</span>
+      <span class="flyer__title">Palabras de la adopción</span>
+      <span class="flyer__desc">Mestizo, tenencia responsable, chip y más.</span>
+      <span class="flyer__cta">Consúltalo</span>
     </a>
   </nav>
 
-  <!-- ============ 📝 TEXTO: REPORTAJE ============ -->
+  <!-- ============ 📝 TEXTO ============ -->
   <section class="section section--reportaje" id="reportaje" aria-labelledby="t-reportaje">
     <header class="section__head">
-      <p class="section__format">Texto</p>
+      <p class="section__format">📝 Texto</p>
       <h2 id="t-reportaje">Los mestizos también esperan</h2>
       <p class="section__byline">Por Redacción Universo · Bogotá D.C. · <em>Contenido provisional</em></p>
     </header>
@@ -125,33 +145,68 @@
       mañana en video, las cifras dibujadas en huellas y un tablero donde los adoptantes cuentan,
       con sus propias palabras, cómo cambió la casa cuando llegó un animal sin pedigrí.</p>
     </article>
+
+    <h3 class="timeline__title">La ruta de una adopción</h3>
+    <p class="timeline__intro">Del poste donde la dejaron al sofá donde duerme: así fue el camino de Kira <em>(dato demo)</em>.</p>
+    <ol class="timeline">
+      <li><strong>Marzo</strong> — Rescatada atada a un poste en San Cristóbal. Flaca, desconfiada, sin nombre.</li>
+      <li><strong>Abril</strong> — Ingresa a la fundación: vacunas, esterilización y su primer plato lleno.</li>
+      <li><strong>Junio</strong> — Aprende a pasear con correa. Los voluntarios le ponen “Kira”.</li>
+      <li><strong>Septiembre</strong> — Dos familias la miraron. Ninguna volvió. Sigue esperando.</li>
+      <li><strong>Hoy</strong> — Su volante está en este poste. Falta el último paso: una puerta que se abra para ella.</li>
+    </ol>
+
+    <h3 class="myths__title">Tres cosas que se dicen de los mestizos</h3>
+    <div class="myths">
+      <div class="myth-card">
+        <p class="myth-card__myth">“Son menos sanos”</p>
+        <p class="myth-card__truth">La mezcla genética suele darles más resistencia. Lo que los enferma
+        no es la sangre: es la calle de la que vienen.</p>
+      </div>
+      <div class="myth-card">
+        <p class="myth-card__myth">“No aprenden”</p>
+        <p class="myth-card__truth">Kira aprendió la correa en dos semanas. El instinto de sobrevivir
+        en Bogotá es un entrenamiento que ningún criadero ofrece.</p>
+      </div>
+      <div class="myth-card">
+        <p class="myth-card__myth">“No se encariñan igual”</p>
+        <p class="myth-card__truth">Pregúntale a cualquier adoptante del tablero: el perro que esperó
+        años se pega a tu lado como si te debiera la vida. Y te la paga.</p>
+      </div>
+    </div>
   </section>
 
   <!-- ============ 🎧 AUDIO ============ -->
   <section class="section section--audio" id="audio" aria-labelledby="t-audio">
     <header class="section__head">
-      <p class="section__format">Audio</p>
+      <p class="section__format">🎧 Audio</p>
       <h2 id="t-audio">Historias que ladran</h2>
-      <p class="section__byline">Entrevista · máximo 5 minutos · <em>Audio provisional</em></p>
+      <p class="section__byline">Tres episodios para escuchar con audífonos · máximo 5 min cada uno · <em>Audio provisional</em></p>
     </header>
     <div class="audio-player">
-      <audio controls preload="none">
+      <audio controls preload="none" id="audio-el">
         <source src="assets/audio/entrevista-dummy.m4a" type="audio/mp4">
         <source src="assets/audio/entrevista-dummy.wav" type="audio/wav">
         Tu navegador no puede reproducir el audio provisional.
       </audio>
       <div class="audio-player__info">
-        <p><strong>“El día que llegó Tomás”</strong> — Laura C. cuenta cómo un gato atigrado
-        que nadie quería terminó durmiendo en el teclado de su oficina en Chapinero.</p>
-        <p class="audio-player__meta">Duración: ~10 s de muestra · Entrevista completa en producción.</p>
+        <p><strong id="ep-title">Episodio 1 — El día que llegó Tomás</strong></p>
+        <p>Laura C. cuenta cómo un gato atigrado que nadie quería terminó durmiendo
+        en el teclado de su oficina en Chapinero.</p>
+        <p class="audio-player__meta">Duración: ~10 s de muestra · Episodios completos en producción.</p>
       </div>
     </div>
+    <ul class="episodes">
+      <li><button class="episode" data-ep="1" data-title="Episodio 1 — El día que llegó Tomás"><span>Episodio 1</span><em>El día que llegó Tomás</em><span>2 min 28 s</span></button></li>
+      <li><button class="episode" data-ep="2" data-title="Episodio 2 — El volante de la esquina"><span>Episodio 2</span><em>El volante de la esquina</em><span>3 min 01 s</span></button></li>
+      <li><button class="episode" data-ep="3" data-title="Episodio 3 — Nueve años esperando"><span>Episodio 3</span><em>Nueve años esperando</em><span>2 min 31 s</span></button></li>
+    </ul>
   </section>
 
   <!-- ============ 🎬 VIDEO ============ -->
   <section class="section section--video" id="video" aria-labelledby="t-video">
     <header class="section__head">
-      <p class="section__format">Video</p>
+      <p class="section__format">🎬 Video</p>
       <h2 id="t-video">Una mañana en la fundación</h2>
       <p class="section__byline">Documental corto · máximo 5 minutos · <em>Video provisional</em></p>
     </header>
@@ -167,7 +222,7 @@
   <!-- ============ 📊 INFOGRAFÍA ============ -->
   <section class="section section--info" id="infografia" aria-labelledby="t-info">
     <header class="section__head">
-      <p class="section__format">Infografía</p>
+      <p class="section__format">📊 Infografía</p>
       <h2 id="t-info">Las cifras con huella</h2>
       <p class="section__byline">Datos provisionales · cada huella cuenta 10 adopciones</p>
     </header>
@@ -196,16 +251,49 @@
           <li data-count="447"><span class="bars__name">Otras</span><span class="bars__bar"></span><span class="bars__n">447</span></li>
         </ul>
       </div>
+
+      <div class="info-card info-card--wait">
+        <h3>¿Cuánto esperan?</h3>
+        <p class="info-card__big"><span>×3</span> es lo que espera un mestizo adulto
+        frente a un cachorro de raza <em>(dato demo)</em>.</p>
+        <ul class="wait-compare" aria-label="Comparación de meses de espera">
+          <li><span>Cachorro de raza</span><span class="wait-compare__bar wait-compare__bar--short">2 meses</span></li>
+          <li><span>Mestizo adulto</span><span class="wait-compare__bar wait-compare__bar--long">8+ meses</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- ============ 🕹️ INTERACTIVO ============ -->
   <section class="section section--inter" id="interactivo" aria-labelledby="t-inter">
     <header class="section__head">
-      <p class="section__format">Interactivo</p>
-      <h2 id="t-inter">Explora los datos, deja tu volante</h2>
-      <p class="section__byline">Prosumidores: el tablero se llena con sus historias.</p>
+      <p class="section__format">🕹️ Interactivo</p>
+      <h2 id="t-inter">¿Quién te está esperando?</h2>
+      <p class="section__byline">Explora los datos, encuentra tu match y deja tu volante.</p>
     </header>
+
+    <div class="matcher">
+      <h3>Tres preguntas, un match</h3>
+      <form id="matcher-form" class="matcher__form">
+        <fieldset>
+          <legend>¿Qué buscas?</legend>
+          <label><input type="radio" name="q-especie" value="perro" required> Un perro</label>
+          <label><input type="radio" name="q-especie" value="gato"> Un gato</label>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cuánto tiempo pasas fuera de casa?</legend>
+          <label><input type="radio" name="q-tiempo" value="poco" required> Menos de 4 horas</label>
+          <label><input type="radio" name="q-tiempo" value="mucho"> Más de 4 horas</label>
+        </fieldset>
+        <fieldset>
+          <legend>¿Prefieres energía o calma?</legend>
+          <label><input type="radio" name="q-energia" value="alta" required> Que no pare quieto</label>
+          <label><input type="radio" name="q-energia" value="baja"> Que duerma a mi lado</label>
+        </fieldset>
+        <button type="submit">Ver quién me espera</button>
+      </form>
+      <div id="matcher-result" class="matcher__result" aria-live="polite"></div>
+    </div>
 
     <div class="explorer">
       <h3>Explorador de datos</h3>
@@ -249,18 +337,37 @@
     </div>
   </section>
 
+  <!-- ============ 📚 GLOSARIO ============ -->
+  <section class="section section--glosario" id="glosario" aria-labelledby="t-glos">
+    <header class="section__head">
+      <p class="section__format">📚 Glosario</p>
+      <h2 id="t-glos">Palabras de la adopción</h2>
+      <p class="section__byline">Las claves para entender este universo.</p>
+    </header>
+    <div class="glossary">
+      <label class="glossary__search">Busca una palabra
+        <input id="glossary-search" type="search" placeholder="mestizo, chip, esterilización…">
+      </label>
+      <dl id="glossary-list" class="glossary__list"></dl>
+      <p id="glossary-empty" class="glossary__empty" hidden>No hay coincidencias. Prueba otra palabra.</p>
+    </div>
+  </section>
+
 </main>
 
 <!-- ============ LA TIRA RECORTABLE ============ -->
 <footer class="tearoff" aria-label="Cierre">
+  <p class="tearoff__line">Porque en algún poste de Bogotá sigue pegado un volante con su foto,<br>
+    y ellos no entienden de esperas.</p>
   <p class="tearoff__title">¿Un hogar para un mestizo? Toma una papeleta.</p>
   <ul class="tearoff__strip" aria-hidden="true">
     <li>ADÓPTAME</li><li>BOGOTÁ</li><li>ADÓPTAME</li><li>SIN PEDIGRÍ</li>
     <li>ADÓPTAME</li><li>CON HOGAR</li><li>ADÓPTAME</li><li>BOGOTÁ</li>
     <li>ADÓPTAME</li><li>SIN PEDIGRÍ</li>
   </ul>
-  <p class="tearoff__credits">Universo multimedia · Animales de compañía en Bogotá.
-    Todo el contenido de esta versión es provisional (datos y medios de demostración).</p>
+  <p class="tearoff__credits">Sin pedigrí, pero con hogar · Universo multimedia ·
+    Animales de compañía en Bogotá. Todo el contenido de esta versión es provisional
+    (datos y medios de demostración).</p>
 </footer>
 
 <script src="app.js"></script>

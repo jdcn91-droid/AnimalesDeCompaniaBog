@@ -54,6 +54,11 @@ body {
 .hero {
   max-width: var(--maxw); margin: 0 auto;
   padding: 4.5rem 1.25rem 3rem;
+  display: grid; gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: start; }
 }
 .hero__title {
   margin: 0 0 1.5rem;
@@ -73,6 +78,42 @@ body {
 }
 .hero__note { max-width: 52ch; color: var(--concrete); margin: 0; }
 
+/* el volante del hero */
+.ad-card {
+  position: relative;
+  background: #fff;
+  border: 3px solid var(--ink);
+  padding: 2.2rem 1.4rem 1.2rem;
+  box-shadow: var(--flyer-shadow);
+  transform: rotate(2deg);
+  text-align: center;
+  max-width: 300px;
+}
+.ad-card__tape {
+  position: absolute; top: -12px; left: 50%;
+  width: 110px; height: 26px;
+  background: rgba(242, 185, 12, .8);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.ad-card__top {
+  margin: 0 0 .4rem; font-size: .72rem; font-weight: 800;
+  letter-spacing: .22em; color: var(--brick);
+}
+.ad-card__name {
+  margin: 0; font-weight: 900; font-size: 3.2rem; line-height: 1;
+  font-variation-settings: "wdth" 62;
+}
+.ad-card__desc { margin: .8rem 0; font-size: .92rem; }
+.ad-card__reward {
+  margin: 0 0 1rem; font-family: "Source Serif 4", serif;
+  font-style: italic;
+}
+.ad-card__footer {
+  margin: 0 -1.4rem -1.2rem; padding: .6rem;
+  background: var(--taxi); font-weight: 800; font-size: .8rem;
+  letter-spacing: .06em;
+}
+
 /* ---------- los cinco volantes ---------- */
 .flyers {
   max-width: var(--maxw); margin: 0 auto;
@@ -80,6 +121,10 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 1.4rem;
+}
+.flyers__lead {
+  grid-column: 1 / -1; margin: 0;
+  font-weight: 800; font-size: 1.05rem;
 }
 .flyer {
   position: relative;
@@ -151,6 +196,43 @@ body {
 }
 .pullquote cite { display: block; margin-top: .5rem; font-size: .9rem; font-style: normal; color: var(--concrete); }
 
+/* ---------- timeline ---------- */
+.timeline__title, .myths__title {
+  font-size: 1.15rem; margin: 3rem 0 .4rem;
+}
+.timeline__intro { margin: 0 0 1.4rem; color: var(--concrete); font-size: .92rem; }
+.timeline {
+  list-style: none; margin: 0; padding: 0;
+  max-width: 62ch;
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 1.4rem 2rem;
+  border-left: 3px solid var(--taxi);
+}
+.timeline li::before {
+  content: ""; position: absolute; left: -8px; top: .35rem;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--brick); border: 2px solid var(--paper);
+}
+.timeline li:last-child { border-left-color: var(--brick); }
+.timeline strong { font-weight: 800; }
+
+/* ---------- mitos ---------- */
+.myths {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.myth-card {
+  background: #fff; border: 3px solid var(--ink);
+  padding: 1.2rem; box-shadow: var(--flyer-shadow);
+}
+.myth-card__myth {
+  margin: 0 0 .6rem; font-weight: 900; font-size: 1.05rem;
+  color: var(--brick);
+}
+.myth-card__truth { margin: 0; font-family: "Source Serif 4", serif; font-size: .95rem; }
+
 /* ---------- marcos de medios ---------- */
 .media-frame { margin: 0 0 2rem; }
 .media-frame__art, .media-frame video {
@@ -174,6 +256,19 @@ body {
 .audio-player__info { flex: 1 1 260px; }
 .audio-player__info p { margin: 0 0 .6rem; }
 .audio-player__meta { font-size: .85rem; color: var(--concrete); }
+
+.episodes { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .6rem; }
+.episode {
+  width: 100%; display: flex; justify-content: space-between; gap: 1rem;
+  align-items: baseline; flex-wrap: wrap;
+  font: inherit; text-align: left;
+  background: #fff; border: 2px solid var(--ink);
+  padding: .8rem 1.1rem; cursor: pointer;
+}
+.episode span:first-child { font-weight: 800; }
+.episode em { flex: 1; font-style: normal; color: var(--concrete); }
+.episode span:last-child { font-size: .85rem; font-weight: 700; }
+.episode:hover, .episode[aria-current="true"] { background: var(--taxi); }
 
 /* ---------- infografía ---------- */
 .info-grid {
@@ -213,8 +308,19 @@ body {
 .bars li:last-child .bars__bar { background: var(--brick); }
 .bars__n { text-align: right; font-weight: 900; }
 
+.info-card--wait .wait-compare {
+  list-style: none; padding: 0; margin: 1rem 0 0;
+  display: grid; gap: .7rem;
+}
+.wait-compare li { display: grid; gap: .3rem; font-size: .9rem; font-weight: 700; }
+.wait-compare__bar {
+  display: block; padding: .45rem .8rem; font-weight: 900; color: var(--ink);
+}
+.wait-compare__bar--short { background: var(--verde); color: var(--paper); width: 28%; }
+.wait-compare__bar--long { background: var(--brick); color: var(--paper); width: 100%; }
+
 /* ---------- interactivo ---------- */
-.explorer, .board {
+.matcher, .explorer, .board {
   background: #fff; border: 3px solid var(--ink);
   padding: 1.4rem; box-shadow: var(--flyer-shadow);
   margin-bottom: 2rem;
@@ -280,12 +386,55 @@ select, input, textarea {
 .story-note__text { font-family: "Source Serif 4", Georgia, serif; font-size: .95rem; margin: .4rem 0; }
 .story-note__meta { font-size: .78rem; color: var(--concrete); }
 
+/* ---------- matcher ---------- */
+.matcher { outline: 3px dashed var(--brick); outline-offset: -3px; }
+.matcher__form { display: grid; gap: 1.2rem; max-width: 40rem; }
+.matcher__form fieldset {
+  border: 2px solid var(--ink); padding: .8rem 1rem 1rem;
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+}
+.matcher__form legend { font-weight: 800; font-size: .92rem; padding: 0 .4rem; }
+.matcher__form label { display: flex; align-items: center; gap: .45rem; font-size: .95rem; }
+.matcher__form input[type="radio"] { width: 1.1em; height: 1.1em; accent-color: var(--brick); }
+.matcher__form button {
+  font: inherit; font-weight: 800; justify-self: start;
+  background: var(--taxi); color: var(--ink);
+  border: 2px solid var(--ink); padding: .7rem 1.6rem; cursor: pointer;
+}
+.matcher__form button:hover { background: var(--ink); color: var(--paper); }
+.matcher__result { margin-top: 1.4rem; }
+.matcher__result h4 { margin: 0 0 .8rem; font-size: 1.05rem; }
+.matcher__result .animal-grid { margin-bottom: .8rem; }
+.matcher__empty { font-family: "Source Serif 4", serif; font-style: italic; }
+
+/* ---------- glosario ---------- */
+.glossary {
+  background: #fff; border: 3px solid var(--ink);
+  padding: 1.4rem; box-shadow: var(--flyer-shadow);
+}
+.glossary__search {
+  display: flex; flex-direction: column; gap: .3rem;
+  font-size: .85rem; font-weight: 700; max-width: 24rem;
+  margin-bottom: 1.4rem;
+}
+.glossary__list { margin: 0; display: grid; gap: .9rem; max-width: 62ch; }
+.glossary__list div { border-bottom: 1px dashed var(--concrete); padding-bottom: .9rem; }
+.glossary__list dt { font-weight: 800; }
+.glossary__list dd {
+  margin: .2rem 0 0; font-family: "Source Serif 4", serif; font-size: .95rem;
+}
+.glossary__empty { color: var(--concrete); font-style: italic; }
+
 /* ---------- tira recortable ---------- */
 .tearoff {
   margin-top: 3rem;
   background: var(--ink); color: var(--paper);
   padding: 3rem 1.25rem 0;
   text-align: center;
+}
+.tearoff__line {
+  font-family: "Source Serif 4", serif; font-style: italic;
+  font-size: 1.15rem; margin: 0 0 2.2rem; color: var(--paper-dim);
 }
 .tearoff__title { font-weight: 800; font-size: 1.2rem; margin: 0 0 1.6rem; }
 .tearoff__strip {
