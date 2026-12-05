@@ -1,0 +1,312 @@
+/* Sin pedigrí, pero con hogar — estilos del universo */
+
+:root {
+  --paper: #F7F4ED;
+  --paper-dim: #EFEBE1;
+  --ink: #1C1B1A;
+  --taxi: #F2B90C;
+  --brick: #A6492E;
+  --concrete: #8B8680;
+  --verde: #3F5E4E;
+  --flyer-shadow: 0 2px 0 rgba(28, 27, 26, .08), 0 10px 24px rgba(28, 27, 26, .12);
+  --maxw: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--paper);
+  padding: .5rem 1rem; z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible { outline: 3px solid var(--brick); outline-offset: 2px; }
+
+/* ---------- masthead ---------- */
+.masthead {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem; flex-wrap: wrap;
+  max-width: var(--maxw); margin: 0 auto;
+  padding: .9rem 1.25rem;
+  border-bottom: 3px solid var(--ink);
+}
+.masthead p { margin: 0; }
+.masthead__brand { font-weight: 800; letter-spacing: .02em; }
+.masthead__meta { font-size: .8rem; color: var(--concrete); }
+
+/* ---------- hero ---------- */
+.hero {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 4.5rem 1.25rem 3rem;
+}
+.hero__title {
+  margin: 0 0 1.5rem;
+  font-weight: 900;
+  font-variation-settings: "wdth" 62;
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+}
+.hero__line { display: block; }
+.hero__line:last-child { color: var(--brick); }
+.hero__dot { color: var(--taxi); }
+.hero__dek {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  max-width: 42ch; margin: 0 0 1rem;
+}
+.hero__note { max-width: 52ch; color: var(--concrete); margin: 0; }
+
+/* ---------- los cinco volantes ---------- */
+.flyers {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 1rem 1.25rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.4rem;
+}
+.flyer {
+  position: relative;
+  display: flex; flex-direction: column; gap: .45rem;
+  background: #fff;
+  padding: 2rem 1.1rem 1.1rem;
+  text-decoration: none; color: var(--ink);
+  box-shadow: var(--flyer-shadow);
+  transform: rotate(-1.2deg);
+  transition: transform .15s ease;
+}
+.flyer:nth-child(even) { transform: rotate(1.1deg); }
+.flyer:nth-child(3) { transform: rotate(-.6deg); }
+.flyer:hover, .flyer:focus-visible { transform: rotate(0) translateY(-4px); }
+.flyer__tape {
+  position: absolute; top: -10px; left: 50%;
+  width: 92px; height: 22px;
+  background: rgba(242, 185, 12, .75);
+  transform: translateX(-50%) rotate(-2deg);
+}
+.flyer__kicker {
+  font-size: .72rem; font-weight: 800;
+  letter-spacing: .14em; color: var(--brick);
+}
+.flyer__title { font-weight: 900; font-size: 1.2rem; line-height: 1.15; }
+.flyer__desc { font-size: .9rem; color: var(--concrete); flex: 1; }
+.flyer__cta { font-weight: 800; font-size: .85rem; }
+.flyer__cta::after { content: " →"; }
+.flyer--inter { outline: 3px dashed var(--brick); outline-offset: -3px; }
+
+/* ---------- secciones ---------- */
+.section {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 3.5rem 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+.section__head { margin-bottom: 2rem; }
+.section__format {
+  display: inline-block; margin: 0 0 .5rem;
+  font-size: .75rem; font-weight: 800; letter-spacing: .14em;
+  background: var(--taxi); padding: .2rem .6rem;
+}
+.section__head h2 {
+  margin: 0; font-weight: 900;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  letter-spacing: -.01em;
+}
+.section__byline { margin: .6rem 0 0; color: var(--concrete); font-size: .9rem; }
+.section h3 { font-size: 1.15rem; margin: 0 0 .8rem; }
+
+/* ---------- reportaje ---------- */
+.reportaje {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.08rem; line-height: 1.8;
+  max-width: 68ch;
+}
+.reportaje p { margin: 0 0 1.4rem; }
+.reportaje__lead::first-letter {
+  float: left;
+  font-family: "Archivo", sans-serif; font-weight: 900;
+  font-size: 3.4em; line-height: .8;
+  padding: .06em .12em 0 0;
+  color: var(--brick);
+}
+.pullquote {
+  margin: 2.2rem 0; padding: .4rem 0 .4rem 1.4rem;
+  border-left: 5px solid var(--taxi);
+  font-size: 1.35rem; line-height: 1.4; font-weight: 600;
+}
+.pullquote cite { display: block; margin-top: .5rem; font-size: .9rem; font-style: normal; color: var(--concrete); }
+
+/* ---------- marcos de medios ---------- */
+.media-frame { margin: 0 0 2rem; }
+.media-frame__art, .media-frame video {
+  display: block; width: 100%; height: auto;
+  border: 3px solid var(--ink);
+  background: #000;
+}
+.media-frame figcaption {
+  margin-top: .6rem; font-family: "Archivo", sans-serif;
+  font-size: .82rem; color: var(--concrete);
+}
+.reportaje__foto { max-width: 100%; }
+
+/* ---------- audio ---------- */
+.audio-player {
+  display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+  background: #fff; border: 3px solid var(--ink);
+  padding: 1.4rem; box-shadow: var(--flyer-shadow);
+}
+.audio-player audio { flex: 1 1 280px; min-width: 250px; }
+.audio-player__info { flex: 1 1 260px; }
+.audio-player__info p { margin: 0 0 .6rem; }
+.audio-player__meta { font-size: .85rem; color: var(--concrete); }
+
+/* ---------- infografía ---------- */
+.info-grid {
+  display: grid; gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.info-card {
+  background: #fff; border: 3px solid var(--ink);
+  padding: 1.4rem; box-shadow: var(--flyer-shadow);
+}
+.info-card__big { font-size: 1.05rem; }
+.info-card__big span { font-weight: 900; font-size: 1.6em; color: var(--brick); }
+.paw-grid {
+  display: grid; grid-template-columns: repeat(13, 1fr);
+  gap: .35rem; margin: 1rem 0;
+}
+.paw-grid svg { width: 100%; height: auto; display: block; }
+.legend { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; padding: 0; margin: 0; font-size: .85rem; }
+.legend__dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .35em; }
+.legend__dot--perro { background: var(--taxi); }
+.legend__dot--gato { background: var(--brick); }
+.legend__dot--otro { background: var(--verde); }
+
+.bars { list-style: none; padding: 0; margin: 1rem 0 0; }
+.bars li {
+  display: grid; grid-template-columns: 6.5rem 1fr 3rem;
+  align-items: center; gap: .7rem;
+  padding: .45rem 0; border-bottom: 1px dashed var(--concrete);
+}
+.bars__name { font-weight: 700; font-size: .92rem; }
+.bars__bar {
+  height: 1.3rem; background: var(--taxi);
+  width: calc(var(--w, 0) * 1%);
+  min-width: 4px;
+  transition: width .6s ease;
+}
+.bars li:last-child .bars__bar { background: var(--brick); }
+.bars__n { text-align: right; font-weight: 900; }
+
+/* ---------- interactivo ---------- */
+.explorer, .board {
+  background: #fff; border: 3px solid var(--ink);
+  padding: 1.4rem; box-shadow: var(--flyer-shadow);
+  margin-bottom: 2rem;
+}
+.explorer__filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.explorer__filters label { font-size: .85rem; font-weight: 700; display: flex; flex-direction: column; gap: .25rem; }
+select, input, textarea {
+  font: inherit; padding: .5rem .6rem;
+  border: 2px solid var(--ink); background: var(--paper);
+}
+.explorer__count { font-size: .85rem; color: var(--concrete); margin: 0 0 1rem; }
+.animal-grid {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: .9rem;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+.animal-card {
+  border: 2px solid var(--ink); padding: .9rem;
+  background: var(--paper);
+}
+.animal-card__name { font-weight: 900; font-size: 1.05rem; }
+.animal-card__tags { font-size: .78rem; color: var(--concrete); }
+.animal-card__estado {
+  display: inline-block; margin-top: .5rem;
+  font-size: .72rem; font-weight: 800; letter-spacing: .08em;
+  padding: .15rem .5rem;
+}
+.animal-card__estado--espera { background: var(--taxi); }
+.animal-card__estado--adoptado { background: var(--verde); color: var(--paper); }
+
+.story-form {
+  display: grid; gap: .9rem; max-width: 34rem;
+  margin-bottom: 2rem;
+}
+.story-form label { font-size: .85rem; font-weight: 700; display: flex; flex-direction: column; gap: .3rem; }
+.story-form button {
+  font: inherit; font-weight: 800; justify-self: start;
+  background: var(--ink); color: var(--paper);
+  border: none; padding: .7rem 1.6rem; cursor: pointer;
+}
+.story-form button:hover { background: var(--brick); }
+
+.story-wall {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.story-note {
+  position: relative;
+  background: var(--paper-dim);
+  border: 2px dashed var(--concrete);
+  padding: 1.5rem 1rem 1rem;
+  transform: rotate(-.8deg);
+}
+.story-note:nth-child(even) { transform: rotate(.9deg); }
+.story-note::before {
+  content: ""; position: absolute; top: -8px; left: 50%;
+  width: 70px; height: 16px;
+  background: rgba(242, 185, 12, .75);
+  transform: translateX(-50%) rotate(-2deg);
+}
+.story-note__pet { font-weight: 900; font-size: 1.1rem; }
+.story-note__text { font-family: "Source Serif 4", Georgia, serif; font-size: .95rem; margin: .4rem 0; }
+.story-note__meta { font-size: .78rem; color: var(--concrete); }
+
+/* ---------- tira recortable ---------- */
+.tearoff {
+  margin-top: 3rem;
+  background: var(--ink); color: var(--paper);
+  padding: 3rem 1.25rem 0;
+  text-align: center;
+}
+.tearoff__title { font-weight: 800; font-size: 1.2rem; margin: 0 0 1.6rem; }
+.tearoff__strip {
+  list-style: none; padding: 0; margin: 0 auto;
+  max-width: var(--maxw);
+  display: flex; justify-content: center; flex-wrap: wrap;
+  border-top: 2px dashed var(--paper);
+}
+.tearoff__strip li {
+  writing-mode: vertical-rl;
+  font-size: .7rem; font-weight: 800; letter-spacing: .18em;
+  padding: 1rem .5rem 1.6rem;
+  border-left: 1px dashed rgba(247, 244, 237, .5);
+  color: var(--taxi);
+}
+.tearoff__credits {
+  margin: 0; padding: 2rem 0 1.6rem;
+  font-size: .8rem; color: var(--concrete);
+}
+
+@media (max-width: 640px) {
+  .hero { padding-top: 3rem; }
+  .section { padding: 2.5rem 1.25rem; }
+}

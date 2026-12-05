@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#1C1B1A"/>
+  <g fill="none" stroke="#F7F4ED" stroke-width="2" opacity="0.12">
+    <line x1="0" y1="120" x2="1280" y2="120"/><line x1="0" y1="240" x2="1280" y2="240"/>
+    <line x1="0" y1="360" x2="1280" y2="360"/><line x1="0" y1="480" x2="1280" y2="480"/>
+    <line x1="0" y1="600" x2="1280" y2="600"/>
+  </g>
+  <g fill="#F7F4ED" opacity="0.9">
+    <ellipse cx="640" cy="470" rx="110" ry="82"/>
+    <circle cx="750" cy="350" r="60"/>
+    <path d="M722 300 l-22 -52 46 26 z"/><path d="M784 296 l24 -50 20 52 z"/>
+    <path d="M545 430 q-95 -40 -82 -102" fill="none" stroke="#F7F4ED" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="738" cy="344" r="7" fill="#1C1B1A"/><circle cx="770" cy="344" r="7" fill="#1C1B1A"/>
+  </g>
+  <circle cx="640" cy="360" r="90" fill="#F2B90C" opacity="0.92"/>
+  <path d="M615 315 L615 405 L690 360 Z" fill="#1C1B1A"/>
+  <text x="640" y="90" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#F7F4ED">VIDEO PROVISIONAL</text>
+  <text x="640" y="660" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="24" fill="#8B8680">Una mañana en la fundación — clip de demostración</text>
+</svg>
